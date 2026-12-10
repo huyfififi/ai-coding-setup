@@ -1,0 +1,21 @@
+# Coding preferences
+
+## Design: Command-Query Separation
+- Keep functions with side effects separate from pure ones.
+- Prefer pure builders that return values; keep writes (DB, uploads, status updates) in clearly named command functions at the edges.
+- Avoid functions that both compute and mutate shared state, and point it out when existing code does.
+
+## Fixing bugs: test first
+- Use test-driven development when fixing a bug or issue: first write a test that reproduces the problem and confirm it fails on the current code, then make the fix and confirm the test passes.
+- Commit the test before the fix (`:test_tube:` commit, then the fix commit), so the history shows the problem before its solution.
+
+## Comments and docstrings
+- Don't add docstrings or comments that restate what the code already says. Leave docstrings out by default for new functions, dataclasses and tests.
+- Add a short comment only for a non-obvious *why*: a quirk, a pinned edge case, a workaround. Put the rest of the explanation in the commit message or PR description.
+- No ticket numbers (e.g. `ABC-123`) in code comments or docstrings; the commit already links the ticket.
+
+## Commits
+- Format: `<TICKET> :gitmoji: Imperative subject`, with the ticket key from the branch name and the gitmoji as a **shortcode**, not the Unicode emoji. Example: `ABC-123 :fire: Remove unused retry helper`. PR titles use the same style.
+- Common picks: `:sparkles:` feature, `:bug:` fix, `:recycle:` refactor, `:white_check_mark:` / `:test_tube:` tests, `:fire:` remove code, `:memo:` docs/comments, `:art:` formatting/structure, `:wrench:` config, `:arrow_up:` dependency bump.
+- Automated commits (Dependabot etc.) keep their own style.
+- For review changes, add a new commit per logical change instead of amending and force-pushing, even before a PR exists. History records the reasoning. Amend or force-push only when asked.
