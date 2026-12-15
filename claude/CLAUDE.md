@@ -9,6 +9,9 @@
 - Use test-driven development when fixing a bug or issue: first write a test that reproduces the problem and confirm it fails on the current code, then make the fix and confirm the test passes.
 - Commit the test before the fix (`:test_tube:` commit, then the fix commit), so the history shows the problem before its solution.
 
+## Naming
+- Name dicts and other maps `<key>_to_<value>`, e.g. `num_to_index`, `object_id_to_given_id`, so both the key and the value are clear at the use site. Prefer this over `<value>_by_<key>` or a bare plural.
+
 ## Comments and docstrings
 - Don't add docstrings or comments that restate what the code already says. Leave docstrings out by default for new functions, dataclasses and tests.
 - Add a short comment only for a non-obvious *why*: a quirk, a pinned edge case, a workaround. Put the rest of the explanation in the commit message or PR description.
