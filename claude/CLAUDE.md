@@ -13,7 +13,7 @@
 - Name dicts and other maps `<key>_to_<value>`, e.g. `num_to_index`, `object_id_to_given_id`, so both the key and the value are clear at the use site. Prefer this over `<value>_by_<key>` or a bare plural.
 
 ## Comments and docstrings
-- Don't add docstrings or comments that restate what the code already says. Leave docstrings out by default for new functions, dataclasses and tests.
+- Don't add docstrings or comments that restate what the code already says. Outdated comments don't fail tests, so they go stale unnoticed. Leave docstrings out by default for new functions, dataclasses and tests.
 - Add a short comment only for a non-obvious *why*: a quirk, a pinned edge case, a workaround. Put the rest of the explanation in the commit message or PR description.
 - No ticket numbers (e.g. `ABC-123`) in code comments or docstrings; the commit already links the ticket.
 
