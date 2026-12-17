@@ -22,3 +22,9 @@
 - Common picks: `:sparkles:` feature, `:bug:` fix, `:recycle:` refactor, `:white_check_mark:` / `:test_tube:` tests, `:fire:` remove code, `:memo:` docs/comments, `:art:` formatting/structure, `:wrench:` config, `:arrow_up:` dependency bump.
 - Automated commits (Dependabot etc.) keep their own style.
 - For review changes, add a new commit per logical change instead of amending and force-pushing, even before a PR exists. History records the reasoning. Amend or force-push only when asked.
+
+## Writing for other readers (Jira, PRs, Slack)
+- Readers hold only a few things at once (Miller said about seven; Cowan's 2001 review puts it nearer four). Show at most four top-level points, and nest the rest under them.
+- Open with the conclusion, or the action the reader must take, in one line.
+- Fold evidence, tables and per-item detail into collapsible sections: Jira expands (`/expand`), GitHub `<details>`, or a linked doc.
+- Give each reader only what they act on. QA gets what to test, not the dependency analysis.
