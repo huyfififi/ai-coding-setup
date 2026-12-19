@@ -8,6 +8,7 @@
 ## Fixing bugs: test first
 - Use test-driven development when fixing a bug or issue: first write a test that reproduces the problem and confirm it fails on the current code, then make the fix and confirm the test passes.
 - Commit the test before the fix (`:test_tube:` commit, then the fix commit), so the history shows the problem before its solution.
+- Test-first is for behavior you add or fix, not for code you remove: don't add a regression test that asserts something is gone (a deleted method, a class no longer on the classpath, a removed dependency). Code and tests should reflect the current state; asserting that something is missing misleads the next maintainer, who goes looking for it. The reason for a removal belongs in the commit message or PR.
 
 ## Naming
 - Name dicts and other maps `<key>_to_<value>`, e.g. `num_to_index`, `object_id_to_given_id`, so both the key and the value are clear at the use site. Prefer this over `<value>_by_<key>` or a bare plural.
